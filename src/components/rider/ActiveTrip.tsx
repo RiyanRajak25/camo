@@ -854,7 +854,10 @@ export default function ActiveTrip() {
         {showTicket && completedRideInfo && (
           <RideCompletionTicket
             ride={completedRideInfo}
-            onClose={() => setShowTicket(false)}
+            onClose={() => {
+              setShowTicket(false);
+              navigate('/', { replace: true });
+            }}
             onShowFeedback={() => {
               setShowTicket(false);
               setShowFeedback(true);
