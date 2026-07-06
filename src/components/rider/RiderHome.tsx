@@ -603,6 +603,7 @@ export default function RiderHome() {
   const [myScheduledRides, setMyScheduledRides] = useState<any[]>([]);
 
   const [isSOSModalOpen, setIsSOSModalOpen] = useState(false);
+  const [showBookingWarningModal, setShowBookingWarningModal] = useState(false);
   const [isSOSLoading, setIsSOSLoading] = useState(false);
   const [sosError, setSosError] = useState<string | null>(null);
   const [sosSuccess, setSosSuccess] = useState(false);
@@ -2599,6 +2600,14 @@ export default function RiderHome() {
                   )}
 
                   <div className="h-[12px] shrink-0" />
+
+                  {/* Booking Warning */}
+                  <div className="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 mb-3 shrink-0 flex items-start gap-2 z-10 relative">
+                    <ShieldAlert className="text-amber-500 shrink-0 mt-0.5" size={16} />
+                    <p className="text-[11px] text-amber-500/90 leading-snug">
+                      <strong className="text-amber-500">Note:</strong> To bear the losses and troubles faced by drivers, cancelling after a driver has accepted and is on the way will incur a cancellation fee of <strong>5% of the total ride fee</strong>.
+                    </p>
+                  </div>
 
                   {/* Sliders */}
                   <div className="flex flex-col gap-[10px] shrink-0 w-full z-10 relative">

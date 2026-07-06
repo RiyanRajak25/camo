@@ -485,7 +485,7 @@ export default function ActiveTrip() {
     if (willHaveFee) {
       const basePrice = activeRide.fare || 0;
       const cancellationFee = Math.round(basePrice * 0.075);
-      const confirmMsg = `A cancellation fee of ₹${cancellationFee} will be charged because a driver has already been assigned and is on the way. This fee helps bear the losses faced by drivers.\n\nWould you like to pay ₹${cancellationFee} and cancel the ride?`;
+      const confirmMsg = `A cancellation fee of ₹${cancellationFee} will be charged because a driver has already been assigned and is on the way. This fee helps bear the expenses and losses faced by drivers.\n\nWould you like to pay ₹${cancellationFee} to proceed with the cancellation?`;
       if (!window.confirm(confirmMsg)) return;
 
       try {
