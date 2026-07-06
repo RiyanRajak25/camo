@@ -1,0 +1,146 @@
+# Campus Mobility (single VM): Frontend + Backend + Socket.IO (.TECH VERSION ONLY)
+# Direct public IP setup (NO Cloudflare Tunnel)
+
+# Needed for WebSocket upgrade
+map $http_upgrade $connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+# GeoIP2 country blocking (India-only)
+# Requires on VM:
+# - ngx_http_geoip2_module (Ubuntu: libnginx-mod-http-geoip2)
+# - GeoLite2-Country.mmdb at: /usr/share/GeoIP/GeoLite2-Country.mmdb
+geoip2 /usr/share/GeoIP/GeoLite2-Country.mmdb {
+    $geoip2_country_code default=ZZ source=$remote_addr country iso_code;
+}
+
+# ---------------------------
+# HTTP → HTTPS
+# ---------------------------
+server {
+    if ($host = www.campusmobility.tech) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+    if ($host = campusmobility.tech) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+    listen 80;
+    listen [::]:80;
+
+    server_name campusmobility.tech www.campusmobility.tech;
+
+    # Let's Encrypt challenge
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/letsencrypt;
+        default_type "text/plain";
+        try_files $uri =404;
+    }
+
+    # Redirect all other traffic to HTTPS
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+# ---------------------------
+# HTTPS SERVER
+# ---------------------------
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+
+    server_name campusmobility.tech www.campusmobility.tech;
+
+    # Block outside-India traffic
+    # if ($geoip2_country_code != "IN") { return 403; }
+
+    # SSL (Certbot)
+    ssl_certificate /etc/letsencrypt/live/campusmobility.tech/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/campusmobility.tech/privkey.pem; # managed by Certbot
+
+    # Security headers
+    server_tokens off;
+    add_header Strict-Transport-Security "max-age=15552000" always;
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Root (Frontend)
+    root /var/www/campusmobility/frontend;
+    index index.html;
+
+    # Allow large uploads
+    client_max_body_size 75m;
+
+    # SPA routing
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Cache static assets
+    location ^~ /assets/ {
+        try_files $uri =404;
+        expires 30d;
+        add_header Cache-Control "public, max-age=2592000, immutable";
+    }
+
+    # Service worker (no cache)
+    location = /sw.js {
+        try_files $uri =404;
+        add_header Cache-Control "no-cache";
+    }
+
+    # ---------------------------
+    # BACKEND API
+    # ---------------------------
+    location = /api {
+        return 308 /api/;
+    }
+
+    location /api/ {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Port $server_port;
+
+        proxy_read_timeout 60s;
+        proxy_send_timeout 60s;
+
+        proxy_redirect off;
+    }
+
+    # ---------------------------
+    # SOCKET.IO (WebSocket)
+    # ---------------------------
+    location = /socket.io {
+        return 308 /socket.io/;
+    }
+
+    location /socket.io/ {
+        proxy_pass http://127.0.0.1:5000;
+        proxy_http_version 1.1;
+
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $connection_upgrade;
+
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_buffering off;
+
+        proxy_read_timeout 120s;
+        proxy_send_timeout 120s;
+
+        proxy_redirect off;
+    }
+}

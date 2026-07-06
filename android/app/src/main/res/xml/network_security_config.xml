@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android Network Security Configuration
+  Explicitly trusts HTTPS connections to:
+    - The CampusMobility backend proxy (Render)
+    - The Ola Maps API
+    - OSRM routing servers
+  This prevents Android 9+ from silently blocking API calls.
+-->
+<network-security-config>
+    <!-- Allow cleartext (HTTP) only for localhost (Capacitor dev server) -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+
+    <!-- Explicitly trust HTTPS for the production backend -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">onrender.com</domain>
+        <domain includeSubdomains="true">olamaps.io</domain>
+        <domain includeSubdomains="true">project-osrm.org</domain>
+        <domain includeSubdomains="true">openstreetmap.de</domain>
+        <domain includeSubdomains="true">cloudinary.com</domain>
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </domain-config>
+
+    <!-- Base config: all other domains use system trust store (HTTPS only) -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,273 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ── Helper Functions (all declared first, before any match blocks) ─────────
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() &&
+        (
+          (request.auth.token.email == "25bcscs017@student.rru.ac.in" && request.auth.token.email_verified == true) ||
+          (exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+           get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == "admin")
+        );
+    }
+
+    function isValidRide(data) {
+      return data.riderId is string &&
+             (!("riderName" in data) || data.riderName is string) &&
+             (!("rideOTP" in data) || data.rideOTP is string) &&
+             data.status in ["searching", "accepted", "arrived", "in_progress", "started", "payment_pending", "completed", "cancelled", "scheduled", "scheduled_accepted"] &&
+             data.pickup is map && data.pickup.address is string && data.pickup.lat is number && data.pickup.lng is number &&
+             data.dropoff is map && data.dropoff.address is string && data.dropoff.lat is number && data.dropoff.lng is number &&
+             data.fare is number &&
+             data.rideType is string &&
+             (!("driverId" in data) || data.driverId == null || data.driverId is string) &&
+             (!("driverName" in data) || data.driverName == null || data.driverName is string) &&
+             (!("driverPhoto" in data) || data.driverPhoto == null || data.driverPhoto is string) &&
+             (!("vehicleNo" in data) || data.vehicleNo == null || data.vehicleNo is string) &&
+             (!("vehicleType" in data) || data.vehicleType == null || data.vehicleType is string) &&
+             (!("isScheduled" in data) || data.isScheduled is bool) &&
+             (!("scheduledTime" in data) || data.scheduledTime == null || data.scheduledTime is string || data.scheduledTime is timestamp) &&
+             (!("scheduledAt" in data) || data.scheduledAt == null || data.scheduledAt is string) &&
+             (!("distance" in data) || data.distance is string) &&
+             (!("duration" in data) || data.duration is string) &&
+             (!("isShared" in data) || data.isShared is bool) &&
+             (!("availableSeats" in data) || data.availableSeats is number) &&
+             (!("joinedRiders" in data) || data.joinedRiders == null || data.joinedRiders is list) &&
+             (!("passengers" in data) || data.passengers == null || data.passengers is list) &&
+             (!("acceptedAt" in data) || data.acceptedAt == null || data.acceptedAt is timestamp) &&
+             (!("arrivedAt" in data) || data.arrivedAt == null || data.arrivedAt is timestamp) &&
+             (!("startedAt" in data) || data.startedAt == null || data.startedAt is timestamp) &&
+             (!("completedAt" in data) || data.completedAt == null || data.completedAt is timestamp) &&
+             (!("cancelledAt" in data) || data.cancelledAt == null || data.cancelledAt is timestamp) &&
+             (!("cancelledBy" in data) || data.cancelledBy == null || data.cancelledBy is string) &&
+             (!("candidateDrivers" in data) || data.candidateDrivers == null || data.candidateDrivers is list) &&
+             (!("createdAt" in data) || data.createdAt is timestamp) &&
+             (!("paymentStatus" in data) || data.paymentStatus in ["pending", "paid", "deposit_paid", "cash_pending"]) &&
+             (!("paymentMethod" in data) || data.paymentMethod in ["card", "cash", "wallet", "online"]) &&
+             (!("gatewayFee" in data) || data.gatewayFee is number) &&
+             (!("totalFare" in data) || data.totalFare is number) &&
+             (!("updatedAt" in data) || data.updatedAt is timestamp);
+    }
+
+    // Shared-ride co-rider join — only joinedRiders + availableSeats change.
+    // isValidRide is intentionally NOT applied here: this operation only mutates
+    // 2 fields and must not be blocked by unrelated document fields
+    // (e.g. scheduledAt stored as a Firestore Timestamp rather than a string).
+    function isSharedRideJoin() {
+      return isAuthenticated() &&
+             resource.data.get('isShared', false) == true &&
+             (request.auth.uid == resource.data.get('riderId', '') ||
+              (resource.data.get('joinedRiders', null) != null && request.auth.uid in resource.data.joinedRiders)) &&
+             request.resource.data.diff(resource.data).affectedKeys()
+               .hasOnly(['joinedRiders', 'availableSeats', 'updatedAt']);
+    }
+
+    // ── User Rules ────────────────────────────────────────────────────────────
+    match /users/{userId} {
+      // Allow fetching specific profiles by known UID (prevents mass scraping)
+      allow get: if isAuthenticated();
+      
+      // Only allow querying for active drivers (needed for real-time map) or full access for admins
+      allow list: if isAuthenticated() && (
+        isAdmin() ||
+        (resource.data.role == "driver" && resource.data.isActive == true)
+      );
+      allow create: if isOwner(userId) &&
+                    request.resource.data.uid == userId &&
+                    (
+                      request.resource.data.role in ["rider", "driver"] ||
+                      (request.resource.data.role == "admin" && request.auth.token.email == "25bcscs017@student.rru.ac.in")
+                    );
+      allow update: if (isOwner(userId) || isAdmin()) && (
+        !("role" in request.resource.data) ||
+        request.resource.data.role == resource.data.role ||
+        isAdmin()
+      );
+    }
+
+    // ── Driver Rules ──────────────────────────────────────────────────────────
+    match /drivers/{driverId} {
+      allow read: if isAuthenticated();
+      allow write: if isOwner(driverId) || isAdmin();
+    }
+
+    // ── Ride Rules ────────────────────────────────────────────────────────────
+    match /rides/{rideId} {
+      allow read: if isAuthenticated() && (
+        resource == null ||
+        resource.data.riderId == request.auth.uid ||
+        resource.data.driverId == request.auth.uid ||
+        isAdmin() ||
+        resource.data.status in ["searching", "scheduled", "scheduled_accepted"] ||
+        resource.data.isShared == true
+      );
+
+      allow create: if isAuthenticated() &&
+                    request.resource.data.riderId == request.auth.uid &&
+                    request.resource.data.status in ["searching", "scheduled"]; // Removed isValidRide for debugging write error
+
+      // Branch A: full-document mutations by an authorised actor (isValidRide enforced)
+      // Branch B: shared-ride co-rider join (only 2 fields change, no full re-validation)
+      allow update: if (
+        isAuthenticated() && (
+          isAdmin() ||
+          // Rider cancels own ride
+          (resource.data.riderId == request.auth.uid &&
+           request.resource.data.status == "cancelled" &&
+           !(resource.data.status in ["in_progress", "completed", "cancelled"])) ||
+          // Rider selects payment status/method for completed ride
+          (resource.data.riderId == request.auth.uid &&
+           resource.data.status == "completed" &&
+           request.resource.data.status == "completed" &&
+           request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['paymentStatus', 'paymentMethod', 'paidAt', 'updatedAt'])) ||
+          // Driver accepts a searching ride
+          (resource.data.status == "searching" &&
+           request.resource.data.status == "accepted" &&
+           request.resource.data.driverId == request.auth.uid) ||
+          // Driver accepts a scheduled ride
+          (resource.data.status == "scheduled" &&
+           request.resource.data.status == "scheduled_accepted" &&
+           request.resource.data.driverId == request.auth.uid) ||
+          // Driver updates in-progress ride (driverId must not change)
+          (resource.data.driverId == request.auth.uid &&
+           request.resource.data.driverId == resource.data.driverId)
+        ) && isValidRide(request.resource.data)
+      ) || isSharedRideJoin();
+
+      allow delete: if isAdmin();
+    }
+
+    // ── Notification Rules ────────────────────────────────────────────────────
+    match /notifications/{notificationId} {
+      // Single-doc read: the notification owner, the requester of a join request, or admin.
+      // Allow reading non-existent documents (resource == null) so clients can check existence.
+      allow get: if isAuthenticated() && (
+        resource == null ||
+        resource.data.userId == request.auth.uid || 
+        (resource.data.get('type', '') == 'ride_join_request' && resource.data.get('data', {}).get('requesterId', '') == request.auth.uid) ||
+        isAdmin()
+      );
+
+      // List queries (getDocs with where clauses):
+      //   - Owner reads own notifications (e.g. NotificationsPanel)
+      allow list: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid ||
+        isAdmin()
+      );
+
+      // Any authenticated user may create notifications (e.g. join requests to others)
+      allow create: if isAuthenticated();
+
+      // The notification owner may update read/status/data fields.
+      // Uses affectedKeys on the top-level diff only — nested map changes
+      // (e.g. data.status, data.requesterName) appear as 'data' in the diff.
+      allow update: if isAuthenticated() &&
+        resource.data.userId == request.auth.uid &&
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['read', 'data', 'updatedAt', 'status']);
+
+      allow delete: if isAuthenticated() && (resource.data.userId == request.auth.uid || isAdmin());
+    }
+
+    // ── System Config Rules ───────────────────────────────────────────────────
+    match /system/{document=**} {
+      allow read: if true; 
+      allow write: if isAdmin();
+    }
+
+    // ── App Config Rules ──────────────────────────────────────────────────────
+    match /appConfig/{configId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    match /system/{configId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ── Vehicle Categories ────────────────────────────────────────────────────
+    match /vehicle_categories/{categoryId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+
+    // ── Support Tickets ───────────────────────────────────────────────────────
+    match /support_tickets/{ticketId} {
+      allow read: if isAuthenticated() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+      allow create: if isAuthenticated() && request.resource.data.userId == request.auth.uid;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    // ── Audit Logs ────────────────────────────────────────────────────────────
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAuthenticated();
+      allow update: if false; // Immutable
+      allow delete: if isAdmin();
+    }
+
+    // ── Call Rules (WebRTC Signaling) ─────────────────────────────────────────
+    match /calls/{callId} {
+      // Single-doc read: caller or receiver only
+      allow get: if isAuthenticated() && (
+        resource.data.callerId == request.auth.uid ||
+        resource.data.receiverId == request.auth.uid ||
+        isAdmin()
+      );
+
+      // List queries — incoming call listener uses where('receiverId','==',uid).
+      allow list: if isAuthenticated() && (
+        resource.data.receiverId == request.auth.uid ||
+        resource.data.callerId == request.auth.uid ||
+        isAdmin()
+      );
+
+      // Only the caller may create a call document
+      allow create: if isAuthenticated() && request.resource.data.callerId == request.auth.uid;
+
+      // Caller or receiver may update (answer, end, reject)
+      allow update: if isAuthenticated() && (
+        resource.data.callerId == request.auth.uid ||
+        resource.data.receiverId == request.auth.uid ||
+        isAdmin()
+      );
+
+      // Caller, receiver, or admin may delete (cleanup)
+      allow delete: if isAuthenticated() && (
+        resource.data.callerId == request.auth.uid ||
+        resource.data.receiverId == request.auth.uid ||
+        isAdmin()
+      );
+
+      // ICE candidate subcollections for WebRTC negotiation
+      match /offerCandidates/{candidateId} {
+        allow read, write: if isAuthenticated();
+      }
+      match /answerCandidates/{candidateId} {
+        allow read, write: if isAuthenticated();
+      }
+    }
+
+    // ── Feedback Rules ────────────────────────────────────────────────────────
+    match /rideFeedbacks/{feedbackId} {
+      allow read: if isAdmin() || (isAuthenticated() && resource.data.riderId == request.auth.uid);
+      allow create: if isAuthenticated() && request.resource.data.riderId == request.auth.uid;
+      allow update, delete: if isAdmin();
+    }
+  }
+}

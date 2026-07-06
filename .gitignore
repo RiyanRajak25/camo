@@ -1,0 +1,19 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+.wrangler/
+.dev.vars
+.vscode/
+.idea/
+Thumbs.db
+.backup_ui/
+.next/
+firebase-service-account.json
+google-services.json
+f i r e b a s e - s e r v i c e - a c c o u n t . j s o n
+ f i r e b a s e - s e r v i c e - a c c o u n t . j s o n
