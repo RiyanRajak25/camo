@@ -561,12 +561,14 @@ export default function RideCompletionTicket({ ride, onClose, onShowFeedback, on
                 }}
               />
 
-              <button
-                onClick={onClose}
-                className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors z-30"
-              >
-                <X size={16} className="text-zinc-400 hover:text-white" />
-              </button>
+              {isPaid && (
+                <button
+                  onClick={onClose}
+                  className="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/5 flex items-center justify-center hover:bg-white/10 transition-colors z-30"
+                >
+                  <X size={16} className="text-zinc-400 hover:text-white" />
+                </button>
+              )}
 
               <div className="w-16 h-16 bg-emerald-500/15 rounded-full flex items-center justify-center mx-auto mb-3 border border-emerald-500/25 relative z-10">
                 <CheckCircle className="w-8 h-8 text-emerald-400" />

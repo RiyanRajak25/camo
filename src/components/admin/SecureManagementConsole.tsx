@@ -240,14 +240,8 @@ const SecureManagementConsole: React.FC = () => {
         const driverData = rawDrivers.find(d => d.uid === u.uid);
         
         // Determine real status: if u.isActive is false, they are offline.
-        // If u.isActive is true, check lastActive for the 15-minute timeout.
+        // We've removed the 15-minute timeout as drivers are active all the time
         let isActuallyOnline = !!u.isActive;
-        if (isActuallyOnline && u.lastActive) {
-          const lastActiveDate = typeof u.lastActive.toDate === 'function' ? u.lastActive.toDate() : new Date(u.lastActive as any);
-          if (Math.abs(new Date().getTime() - lastActiveDate.getTime()) >= 900000) {
-            isActuallyOnline = false; // timed out after 15 minutes
-          }
-        }
 
         const status = isActuallyOnline 
           ? (driverData?.status === 'busy' ? 'busy' : 'online') 

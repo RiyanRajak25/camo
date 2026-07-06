@@ -958,12 +958,8 @@ export default function RiderHome() {
           .map(doc => ({
             id: doc.id,
             ...doc.data()
-          }))
-          .filter((d: any) => {
-            if (!d.lastActive) return true;
-            const lastActive = d.lastActive.toDate ? d.lastActive.toDate() : new Date(d.lastActive);
-            return Math.abs(new Date().getTime() - lastActive.getTime()) < 900000;
-          });
+          }));
+
 
         console.log('[RiderHome] Online drivers polled:', drivers.length);
         setOnlineDrivers(drivers);
