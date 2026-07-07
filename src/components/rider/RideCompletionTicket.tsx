@@ -930,7 +930,6 @@ export default function RideCompletionTicket({ ride, onClose, onShowFeedback, on
                 {!ride?.isRated && (
                   <button
                     onClick={() => {
-                      onClose();
                       onShowFeedback();
                     }}
                     className="flex-1 py-3 bg-zinc-900 text-emerald-400 rounded-xl font-semibold text-xs flex items-center justify-center gap-2 hover:bg-zinc-800 transition-colors border border-zinc-800"

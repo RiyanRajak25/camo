@@ -164,9 +164,15 @@ export default function ActiveTrip() {
           setActiveRide({ ...data, id: docSnap.id });
 
           if (data.status === 'completed') {
-            setCompletedRideInfo({ ...data, id: docSnap.id });
-            setShowTicket(true);
-            setShowFeedback(false);
+            setCompletedRideInfo(prev => {
+              // Only show the ticket on the FIRST transition to completed,
+              // not on subsequent snapshot updates (which would kill the feedback modal)
+              if (!prev) {
+                setShowTicket(true);
+                setShowFeedback(false);
+              }
+              return { ...data, id: docSnap.id };
+            });
             // Archive notifications
             try {
               const notifQuery = query(
@@ -200,10 +206,10 @@ export default function ActiveTrip() {
 
   // Redirection when no active trip is running
   useEffect(() => {
-    if (!isCheckingActiveRide && !activeRide) {
+    if (!isCheckingActiveRide && !activeRide && !showTicket && !showFeedback) {
       navigate('/', { replace: true });
     }
-  }, [isCheckingActiveRide, activeRide, navigate]);
+  }, [isCheckingActiveRide, activeRide, showTicket, showFeedback, navigate]);
 
   // Fetch coordinates path between pickup and dropoff if empty
   useEffect(() => {

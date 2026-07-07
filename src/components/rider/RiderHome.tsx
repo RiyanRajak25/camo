@@ -1687,11 +1687,16 @@ export default function RiderHome() {
               setStep('home');
             }
           } else if (data.status === 'completed') {
-            setCompletedRideInfo({ ...data, id: docSnap.id });
-            setShowTicket(true);
-            setShowFeedback(false);
-            setFeedbackRating(0);
-            setFeedbackText('');
+            setCompletedRideInfo(prev => {
+              // Only show the ticket on the FIRST transition to completed
+              if (!prev) {
+                setShowTicket(true);
+                setShowFeedback(false);
+                setFeedbackRating(0);
+                setFeedbackText('');
+              }
+              return { ...data, id: docSnap.id };
+            });
             setStep('home');
             setCurrentRideId(null);
             setActiveRide(null);

@@ -134,10 +134,13 @@ const GlobalSOSAlarm = ({ tickets, onAcknowledge, onViewRide }: { tickets: Suppo
         <div className="flex gap-4">
           <button 
             onClick={() => {
-              onAcknowledge(activeSOS.id);
-              if (activeSOS.rideId) {
-                onViewRide(activeSOS.rideId);
+              // Capture rideId and call onViewRide BEFORE acknowledging,
+              // because onAcknowledge changes ticket status which unmounts this overlay
+              const rideId = activeSOS.rideId;
+              if (rideId) {
+                onViewRide(rideId);
               }
+              onAcknowledge(activeSOS.id);
             }}
             className="flex-1 bg-red-500 text-white py-4 rounded-xl font-black text-lg hover:bg-red-600 transition-colors shadow-lg shadow-red-500/20 flex items-center justify-center gap-3"
           >
@@ -611,7 +614,12 @@ const SecureManagementConsole: React.FC = () => {
       <GlobalSOSAlarm 
         tickets={tickets} 
         onAcknowledge={async (id) => {
-          await updateDoc(doc(db, 'support_tickets', id), { status: 'investigating' });
+          try {
+            await updateDoc(doc(db, 'support_tickets', id), { status: 'investigating' });
+          } catch (error: any) {
+            console.error('Failed to acknowledge SOS:', error);
+            alert(`Failed to acknowledge SOS: ${error.message || 'Unknown error'}`);
+          }
         }}
         onViewRide={(id) => {
           setSelectedRideId(id);
