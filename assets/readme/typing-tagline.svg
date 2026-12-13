@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="920" height="52" viewBox="0 0 920 52" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <title>Dispatch · Carpool Share · WebRTC Audio · Native Android Wake</title><desc>Animated typing banner</desc>
+  <defs>
+    <linearGradient id="textGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#34D399;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2DD4BF;stop-opacity:1" />
+      <animateTransform attributeName="gradientTransform" type="translate" dur="5s" repeatCount="indefinite"
+        values="0 0; 50 0; 0 0" />
+    </linearGradient>
+    <style>
+      .gradient-text {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 20px;
+        fill: url(#textGradient);
+        font-weight: 600;
+        text-rendering: optimizeLegibility;
+      }
+      .gradient-cursor {
+        fill: url(#textGradient);
+        animation: gradientBlink 1.4s ease-in-out infinite;
+      }
+      @keyframes gradientBlink {
+        0%, 55% { opacity: 1; filter: brightness(1); }
+        60%, 90% { opacity: 0.4; filter: brightness(1.1); }
+        100% { opacity: 1; filter: brightness(1); }
+      }
+      .gradient-char {
+        opacity: 0;
+        animation: gradientType 1.464s linear 0.5s forwards, shimmer 4s ease-in-out infinite;
+      }
+      .emoji-icon {
+        opacity: 0;
+        animation: gradientType 1.464s linear 0.5s forwards, shimmerEmoji 4s ease-in-out infinite;
+      }
+      @keyframes gradientType {
+        0% { opacity: 0; transform: scale(0.95); }
+        100% { opacity: 1; transform: scale(1); }
+      }
+      @keyframes shimmer {
+        0%, 100% { filter: brightness(1); }
+        50% { filter: brightness(1.15); }
+      }
+      @keyframes shimmerEmoji {
+        0%, 100% { filter: brightness(1) contrast(1); }
+        50% { filter: brightness(1.1) contrast(1.05); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .gradient-char, .emoji-icon { animation: none; opacity: 1; transform: scale(1); filter: brightness(1); }
+        .gradient-cursor { animation: none; opacity: 1; filter: brightness(1); }
+      }
+    </style>
+  </defs>
+  
+  <rect width="920" height="52" fill="transparent" rx="3"/>
+  
+  <g class="gradient-text">
+    <text x="20" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0s">D</tspan>
+                </text><text x="32" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.024s">i</tspan>
+                </text><text x="44" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.048s">s</tspan>
+                </text><text x="56" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.072s">p</tspan>
+                </text><text x="68" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.096s">a</tspan>
+                </text><text x="80" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.12s">t</tspan>
+                </text><text x="92" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.144s">c</tspan>
+                </text><text x="104" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.168s">h</tspan>
+                </text><text x="116" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.192s">&#160;</tspan>
+                </text><text x="128" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.216s">·</tspan>
+                </text><text x="140" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.24s">&#160;</tspan>
+                </text><text x="152" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.264s">C</tspan>
+                </text><text x="164" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.288s">a</tspan>
+                </text><text x="176" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.312s">r</tspan>
+                </text><text x="188" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.336s">p</tspan>
+                </text><text x="200" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.36s">o</tspan>
+                </text><text x="212" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.384s">o</tspan>
+                </text><text x="224" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.408s">l</tspan>
+                </text><text x="236" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.432s">&#160;</tspan>
+                </text><text x="248" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.456s">S</tspan>
+                </text><text x="260" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.48s">h</tspan>
+                </text><text x="272" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.504s">a</tspan>
+                </text><text x="284" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.528s">r</tspan>
+                </text><text x="296" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.552s">e</tspan>
+                </text><text x="308" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.576s">&#160;</tspan>
+                </text><text x="320" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.6s">·</tspan>
+                </text><text x="332" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.624s">&#160;</tspan>
+                </text><text x="344" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.648s">W</tspan>
+                </text><text x="356" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.672s">e</tspan>
+                </text><text x="368" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.696s">b</tspan>
+                </text><text x="380" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.72s">R</tspan>
+                </text><text x="392" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.744s">T</tspan>
+                </text><text x="404" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.768s">C</tspan>
+                </text><text x="416" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.792s">&#160;</tspan>
+                </text><text x="428" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.816s">A</tspan>
+                </text><text x="440" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.84s">u</tspan>
+                </text><text x="452" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.864s">d</tspan>
+                </text><text x="464" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.888s">i</tspan>
+                </text><text x="476" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.912s">o</tspan>
+                </text><text x="488" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.936s">&#160;</tspan>
+                </text><text x="500" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.96s">·</tspan>
+                </text><text x="512" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 0.984s">&#160;</tspan>
+                </text><text x="524" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.008s">N</tspan>
+                </text><text x="536" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.032s">a</tspan>
+                </text><text x="548" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.056s">t</tspan>
+                </text><text x="560" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.08s">i</tspan>
+                </text><text x="572" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.104s">v</tspan>
+                </text><text x="584" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.128s">e</tspan>
+                </text><text x="596" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.152s">&#160;</tspan>
+                </text><text x="608" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.176s">A</tspan>
+                </text><text x="620" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.2s">n</tspan>
+                </text><text x="632" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.224s">d</tspan>
+                </text><text x="644" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.248s">r</tspan>
+                </text><text x="656" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.272s">o</tspan>
+                </text><text x="668" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.296s">i</tspan>
+                </text><text x="680" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.32s">d</tspan>
+                </text><text x="692" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.344s">&#160;</tspan>
+                </text><text x="704" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.368s">W</tspan>
+                </text><text x="716" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.392s">a</tspan>
+                </text><text x="728" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.416s">k</tspan>
+                </text><text x="740" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-char" style="animation-delay: 1.44s">e</tspan>
+                </text>
+    
+    <text x="752" y="32.666666666666664" class="gradient-text">
+                  <tspan class="gradient-cursor" style="animation-delay: 1.964s">▌</tspan>
+                </text>
+  </g>
+</svg>

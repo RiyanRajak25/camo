@@ -1,0 +1,269 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 620px;
+    overflow: hidden;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .board {
+    width: 1200px;
+    height: 620px;
+    border-radius: 26px;
+    background: #09090B;
+    border: 1.5px solid #27272A;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 296px 1fr;
+    gap: 24px;
+    position: relative;
+  }
+  .phone-col {
+    background: #121216;
+    border: 1.5px solid #27272A;
+    border-radius: 22px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .col-label {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #34D399;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .col-sub {
+    color: #A1A1AA;
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+  .phone-frame {
+    width: 230px;
+    height: 486px;
+    background: #050507;
+    border: 2px solid #27272A;
+    border-radius: 28px;
+    padding: 8px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .phone-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 20px;
+    background: #09090B;
+  }
+  .right-col {
+    display: grid;
+    grid-template-rows: 296px 1fr;
+    gap: 20px;
+  }
+  .panel {
+    background: #121216;
+    border: 1.5px solid #27272A;
+    border-radius: 22px;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .panel-hdr {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .panel-title {
+    font-size: 18px;
+    font-weight: 750;
+    color: #F4F4F5;
+    letter-spacing: -0.02em;
+  }
+  .panel-badge {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #34D399;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 4px 10px;
+    border-radius: 99px;
+  }
+  .panel-badge.sec {
+    color: #F87171;
+    background: rgba(239, 68, 68, 0.12);
+    border-color: rgba(239, 68, 68, 0.35);
+  }
+  .sec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    height: 222px;
+  }
+  .shot-card {
+    background: #09090B;
+    border: 1px solid #27272A;
+    border-radius: 14px;
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: hidden;
+  }
+  .shot-card img {
+    width: 100%;
+    height: 176px;
+    object-fit: contain;
+    border-radius: 8px;
+    background: #050505;
+  }
+  .shot-cap {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    color: #A1A1AA;
+    text-align: center;
+  }
+  .fleet-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    flex: 1;
+  }
+  .fleet-card {
+    background: #18181B;
+    border: 1px solid #27272A;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .pedestal {
+    width: 100%;
+    height: 118px;
+    border-radius: 12px;
+    background: #F4F4F5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+  }
+  .pedestal.dark {
+    background: #000000;
+    border: 1px solid rgba(139, 92, 246, 0.45);
+  }
+  .pedestal img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .fleet-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #F4F4F5;
+    margin-top: 8px;
+  }
+  .fleet-meta {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11.5px;
+    color: #34D399;
+    margin-top: 2px;
+  }
+  .fleet-meta.purple {
+    color: #A78BFA;
+  }
+</style>
+</head>
+<body>
+  <div class="board">
+    <div class="phone-col">
+      <div class="col-label">
+        <span>MOBILE PWA</span>
+        <span class="col-sub">/login</span>
+      </div>
+      <div class="phone-frame">
+        <img src="./captures/login-mobile.png" alt="Live captured CaMo mobile sign-in UI">
+      </div>
+      <div class="col-label">
+        <span class="col-sub">390x844 · CONIC UI</span>
+        <span>RIDER / DRIVER</span>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="panel">
+        <div class="panel-hdr">
+          <span class="panel-title">Security Honeypot Boundary &amp; Intrusion Trap</span>
+          <span class="panel-badge sec">/admin HONEYPOT · LIVE CAPTURE</span>
+        </div>
+        <div class="sec-grid">
+          <div class="shot-card">
+            <img src="./captures/admin-gate.png" alt="CaMo admin decoy authentication gate">
+            <div class="shot-cap">Decoy Auth Gate (/admin) vs /management-console-v1-secure</div>
+          </div>
+          <div class="shot-card">
+            <img src="./captures/admin-trap.png" alt="CaMo triggered ALPHA-7 honeypot trap">
+            <div class="shot-cap">Triggered Protocol Alpha-7 Intrusion Sandbox</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-hdr">
+          <span class="panel-title">Verified Fleet Categories &amp; Pro Pass</span>
+          <span class="panel-badge">PUBLIC/ ASSETS · ON-CAMPUS &amp; CITY</span>
+        </div>
+        <div class="fleet-grid">
+          <div class="fleet-card">
+            <div class="pedestal">
+              <img src="../../../public/icon_auto.png" alt="Auto Rickshaw category render">
+            </div>
+            <div class="fleet-name">Auto Rickshaw</div>
+            <div class="fleet-meta">Campus Quick Hop</div>
+          </div>
+          <div class="fleet-card">
+            <div class="pedestal">
+              <img src="../../../public/icon_cab.png" alt="Economy Cab category render">
+            </div>
+            <div class="fleet-name">Economy Cab</div>
+            <div class="fleet-meta">4-Seater Standard</div>
+          </div>
+          <div class="fleet-card">
+            <div class="pedestal">
+              <img src="../../../public/icon_premium.png" alt="Premium Cab category render">
+            </div>
+            <div class="fleet-name">Premium Cab</div>
+            <div class="fleet-meta">6-Seater Executive</div>
+          </div>
+          <div class="fleet-card">
+            <div class="pedestal dark">
+              <img src="../../../public/camo-premium.png" alt="CaMo Pro SuperUserPass badge">
+            </div>
+            <div class="fleet-name">CaMo Pro Pass</div>
+            <div class="fleet-meta purple">SuperUser Priority</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

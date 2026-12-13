@@ -1,0 +1,238 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 420px;
+    overflow: hidden;
+    background: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .canvas {
+    position: relative;
+    width: 1200px;
+    height: 420px;
+    border-radius: 26px;
+    background: #09090B;
+    border: 1.5px solid #27272A;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+  }
+  /* Subtle coordinate dot-grid matching SplashScreen.tsx */
+  .dots {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(120deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.9) 100%);
+  }
+  /* Ambient emerald mobility glow */
+  .glow-1 {
+    position: absolute;
+    right: 60px;
+    top: -120px;
+    width: 440px;
+    height: 440px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(16, 185, 129, 0.16) 0%, transparent 70%);
+  }
+  .glow-2 {
+    position: absolute;
+    left: -80px;
+    bottom: -140px;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52, 211, 153, 0.08) 0%, transparent 70%);
+  }
+  .left {
+    position: relative;
+    z-index: 2;
+    width: 660px;
+    padding: 40px 28px 38px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #34D399;
+    text-transform: uppercase;
+  }
+  .pulse-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #10B981;
+    box-shadow: 0 0 12px #10B981;
+  }
+  .bar {
+    width: 58px;
+    height: 4px;
+    border-radius: 99px;
+    background: linear-gradient(90deg, #10B981, #34D399);
+    margin: 12px 0 14px;
+  }
+  .title-main {
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    color: #F4F4F5;
+  }
+  .title-accent {
+    display: block;
+    font-size: 46px;
+    font-style: italic;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    background: linear-gradient(90deg, #10B981 0%, #34D399 55%, #2DD4BF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-top: 2px;
+  }
+  .subtitle {
+    margin-top: 14px;
+    font-size: 19px;
+    line-height: 1.45;
+    color: #A1A1AA;
+    font-weight: 450;
+    max-width: 560px;
+  }
+  .pills {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+  .pill {
+    padding: 6px 11px;
+    border-radius: 99px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid #27272A;
+    background: #18181B;
+    color: #E4E4E7;
+    white-space: nowrap;
+  }
+  .pill.primary {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.45);
+    color: #34D399;
+  }
+  .right {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    padding: 30px 42px 30px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .crest-card {
+    background: #000000;
+    border: 1.5px solid #27272A;
+    border-radius: 22px;
+    padding: 18px 20px 16px;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .crest-img {
+    width: 100%;
+    height: 238px;
+    object-fit: contain;
+    display: block;
+    border-radius: 14px;
+  }
+  .route-bar {
+    width: 100%;
+    background: #111114;
+    border: 1px solid #27272A;
+    border-radius: 12px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .wp {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #F4F4F5;
+  }
+  .wp-pickup { width: 8px; height: 8px; border-radius: 50%; background: #10B981; }
+  .wp-drop { width: 8px; height: 8px; border-radius: 2px; background: #8B5CF6; }
+  .route-line {
+    flex: 1;
+    margin: 0 12px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, #10B981 0 6px, transparent 6px 12px);
+    opacity: 0.75;
+  }
+  .route-tag {
+    color: #34D399;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="dots"></div>
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+    <div class="left">
+      <div>
+        <div class="eyebrow-row">
+          <span class="pulse-dot"></span>
+          <span>CAMPUS RIDE-SHARING · PWA + NATIVE ANDROID</span>
+        </div>
+        <div class="bar"></div>
+        <div class="title-main">
+          CaMo
+          <span class="title-accent">CampusMobility</span>
+        </div>
+        <p class="subtitle">
+          Real-time ride dispatch, carpool seat sharing, zero-Firestore RTDB WebRTC calling, Cashfree settlement, and native Android lock-screen driver overlays.
+        </p>
+      </div>
+      <div class="pills">
+        <span class="pill primary">26 /api/* Routes</span>
+        <span class="pill">11 Java Services</span>
+        <span class="pill">Ola Maps → OSRM</span>
+        <span class="pill">PWA + Android</span>
+      </div>
+    </div>
+    <div class="right">
+      <div class="crest-card">
+        <img class="crest-img" src="../../../app_icon_source.png" alt="CaMo official brand crest">
+        <div class="route-bar">
+          <span class="wp"><span class="wp-pickup"></span>RRU GATE-1</span>
+          <span class="route-line"></span>
+          <span class="route-tag">LIVE DISPATCH</span>
+          <span class="route-line"></span>
+          <span class="wp"><span class="wp-drop"></span>DROP</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

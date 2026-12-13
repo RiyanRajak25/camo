@@ -1,0 +1,32 @@
+{
+  "theme": "dark",
+  "type": "barh",
+  "bg": "#09090B",
+  "fg": "#F4F4F5",
+  "muted": "#A1A1AA",
+  "border": "#27272A",
+  "accent": "#10B981",
+  "title": "CaMo Verified Repository Footprint (Source Modules & Endpoints)",
+  "xlabel": "Count Verified in Source Tree",
+  "labels": [
+    "Shared, Auth & Motion UI",
+    "Express REST Endpoints (/api/*)",
+    "Contexts, Hooks & Services",
+    "Driver Console Modules",
+    "Admin RBAC & Section Modules",
+    "Native Android Java Classes",
+    "Rider & Public Track Views",
+    "Firestore Blueprint Schemas"
+  ],
+  "values": [34, 26, 21, 18, 17, 11, 9, 9],
+  "colors": [
+    "#10B981",
+    "#34D399",
+    "#2DD4BF",
+    "#38BDF8",
+    "#8B5CF6",
+    "#F59E0B",
+    "#60A5FA",
+    "#A1A1AA"
+  ]
+}

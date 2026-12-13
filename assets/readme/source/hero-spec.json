@@ -1,0 +1,31 @@
+{
+  "palette": {
+    "bg": "#09090B",
+    "card": "#18181B",
+    "border": "#27272A",
+    "fg": "#F4F4F5",
+    "muted": "#A1A1AA",
+    "accent": "#10B981",
+    "accent2": "#34D399"
+  },
+  "mode": "split-proof",
+  "eyebrow": "REAL-TIME MOBILITY · REACT 19 + ANDROID CAPACITOR",
+  "name": "CaMo",
+  "titleLines": ["CaMo", "CampusMobility"],
+  "tagline": "Full-stack ride-hailing, carpool matching, WebRTC calling, Cashfree settlement, and native Android lock-screen dispatch.",
+  "waveBackdrop": true,
+  "badges": [
+    { "label": "TypeScript", "slug": "typescript" },
+    { "label": "React 19", "slug": "react" },
+    { "label": "Android Native", "slug": "android" },
+    { "label": "Firebase", "slug": "firebase" }
+  ],
+  "proof": {
+    "heading": "LIVE PLATFORM MODULES",
+    "modules": [
+      { "name": "Hybrid Dispatch & Routing", "detail": "26 /api/* routes · Ola Maps -> OSRM", "slug": "express", "color": "#10B981" },
+      { "name": "Native Lock-Screen Wake", "detail": "11 Java overlay & FCM services", "slug": "android", "color": "#34D399" },
+      { "name": "Zero-Firestore P2P Calls", "detail": "Firebase RTDB signaling + Metered TURN", "slug": "webrtc", "color": "#38BDF8" }
+    ]
+  }
+}

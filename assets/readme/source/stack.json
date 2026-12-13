@@ -1,0 +1,32 @@
+{
+  "palette": {
+    "bg": "#09090B",
+    "card": "#18181B",
+    "border": "#27272A",
+    "fg": "#F4F4F5",
+    "muted": "#A1A1AA",
+    "accent": "#10B981",
+    "accent2": "#34D399"
+  },
+  "title": "Engineering Stack & Cloud Integrations",
+  "subtitle": "Web PWA, Express API Gateway, Realtime Data Mesh, and Native Android Capacitor Bridge",
+  "cols": 4,
+  "items": [
+    { "name": "React 19", "role": "UI Consoles", "slug": "react", "color": "#61DAFB" },
+    { "name": "TypeScript", "role": "Strict Fullstack", "slug": "typescript", "color": "#3178C6" },
+    { "name": "Vite 6 + PWA", "role": "Workbox Bundle", "slug": "vite", "color": "#A78BFA" },
+    { "name": "Tailwind v4", "role": "Tokens + Motion", "slug": "tailwindcss", "color": "#38BDF8" },
+    { "name": "Express.js", "role": "26 REST Routes", "slug": "express", "color": "#F4F4F5" },
+    { "name": "Capacitor 8", "role": "Android Bridge", "slug": "capacitor", "color": "#53B9FF" },
+    { "name": "Android Java", "role": "11 Java Services", "slug": "android", "color": "#3DDC84" },
+    { "name": "Firebase", "role": "Auth / DB / RTDB", "slug": "firebase", "color": "#FFCA28" },
+    { "name": "Upstash Redis", "role": "Geo + TURN Cache", "slug": "redis", "color": "#FF4438" },
+    { "name": "Leaflet Maps", "role": "Fleet Polylines", "slug": "leaflet", "color": "#4ADE80" },
+    { "name": "WebRTC + TURN", "role": "P2P Audio Calls", "slug": "webrtc", "color": "#34D399" },
+    { "name": "Cloudinary", "role": "KYC Media Proxy", "slug": "cloudinary", "color": "#60A5FA" },
+    { "name": "Google Gemini", "role": "Locale Translate", "slug": "googlegemini", "color": "#93C5FD" },
+    { "name": "Cloudflare", "role": "Pages Deploy", "slug": "cloudflare", "color": "#F38020" },
+    { "name": "Razorpay SDK", "role": "Cloud Functions", "slug": "razorpay", "color": "#38BDF8" },
+    { "name": "Node.js 18+", "role": "tsx API Server", "slug": "nodedotjs", "color": "#5FA04E" }
+  ]
+}

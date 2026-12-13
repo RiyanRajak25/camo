@@ -1,0 +1,8 @@
+flowchart TD
+  S["searching / scheduled"] -->|"Candidate Drivers + FCM Overlay"| A["accepted + OTP"]
+  S -->|"Cancel / 60m Expire"| X["cancelled / expired"]
+  A -->|"Driver at Pickup"| R["arrived"]
+  R -->|"OTP Verified"| P["started / in_progress"]
+  P -->|"GPS + RTDB Track"| C["completed"]
+  C --> W["Cashfree PG / Payouts v2"]
+  P -->|"SOS Alert"| E["Twilio Voice + Admin Siren"]

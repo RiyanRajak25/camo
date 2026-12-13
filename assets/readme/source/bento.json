@@ -1,0 +1,45 @@
+{
+  "palette": {
+    "bg": "#09090B",
+    "card": "#18181B",
+    "border": "#27272A",
+    "fg": "#F4F4F5",
+    "muted": "#A1A1AA",
+    "accent": "#10B981",
+    "accent2": "#34D399"
+  },
+  "eyebrow": "PLATFORM CAPABILITIES",
+  "title": "Four-Surface Mobility Stack",
+  "cols": 2,
+  "cardHeight": 176,
+  "cards": [
+    {
+      "tag": "DISPATCH & POOLING",
+      "title": "Live Matching & Shared Rides",
+      "body": "Broadcasts requests to online category-matched drivers, schedules 24h rides, and splits fares via /ride-sharing.",
+      "slug": "leaflet",
+      "accent": "#10B981"
+    },
+    {
+      "tag": "NATIVE ANDROID",
+      "title": "Lock-Screen Wake & KeepOnline",
+      "body": "Eleven Capacitor Java classes power heads-up ride overlays, incoming call screens, and foreground GPS.",
+      "slug": "android",
+      "accent": "#34D399"
+    },
+    {
+      "tag": "VOICE & SAFETY",
+      "title": "RTDB WebRTC & Twilio SOS",
+      "body": "Streams P2P audio via Firebase RTDB and Metered TURN, shares /track-trip/:token, and triggers Twilio SOS.",
+      "slug": "webrtc",
+      "accent": "#38BDF8"
+    },
+    {
+      "tag": "ROUTING & LEDGER",
+      "title": "Ola / OSRM Proxy & Cashfree v2",
+      "body": "Caches routes (24h TTL) and fleet lists in Upstash Redis alongside Cashfree wallet orders and payouts.",
+      "slug": "redis",
+      "accent": "#8B5CF6"
+    }
+  ]
+}

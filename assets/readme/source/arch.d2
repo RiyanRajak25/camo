@@ -1,0 +1,45 @@
+direction: right
+
+clients: Client Surfaces {
+  rider_web: Web PWA\n(React 19 + Vite)
+  android_apk: Android APK\n(Capacitor 8 + 11 Java)
+  public_track: Live Share View\n(/track-trip/:token)
+}
+
+gateway: Express Proxy (server.ts) {
+  auth_guard: Firebase Auth\n+ Rate Limiters
+  dispatch_pay: Dispatch Engine\n+ Cashfree PG v2
+  map_proxy: Map Proxy\n(Ola -> OSRM)
+  alert_hub: FCM Overlay\n+ Twilio SOS
+}
+
+data_mesh: Data & Realtime Mesh {
+  firestore: Cloud Firestore\n(9 Collections)
+  rtdb: Firebase RTDB\n(Call Signaling)
+  redis: Upstash Redis\n(24h Route Cache)
+}
+
+external: Cloud & Media Services {
+  turn: Metered TURN\nWebRTC Relays
+  media: Cloudinary\nKYC Storage
+  gemini: Gemini AI\nAlert Locale
+}
+
+clients.rider_web -> gateway.auth_guard: HTTPS Bearer
+clients.android_apk -> gateway.auth_guard: CapacitorHttp
+clients.public_track -> data_mesh.firestore: Share Query
+
+gateway.auth_guard -> gateway.dispatch_pay
+gateway.auth_guard -> gateway.map_proxy
+gateway.auth_guard -> gateway.alert_hub
+
+gateway.dispatch_pay -> data_mesh.firestore: Rides + Ledger
+gateway.map_proxy -> data_mesh.redis: Cache Lookup
+gateway.alert_hub -> clients.android_apk: Wake UI
+
+clients.rider_web <-> data_mesh.rtdb: SDP + ICE
+clients.android_apk <-> data_mesh.rtdb: Native Audio
+
+gateway.dispatch_pay -> external.turn: ICE Config
+gateway.auth_guard -> external.media: Doc Upload
+gateway.alert_hub -> external.gemini: Translate
